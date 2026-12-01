@@ -207,15 +207,6 @@
       margin-bottom: 8px;
     }
 
-    code {
-      font-family: Consolas, Monaco, "Courier New", monospace;
-      font-size: 0.88em;
-      background: #f1f5f9;
-      padding: 1px 5px;
-      border-radius: 4px;
-      color: #0f2942;
-    }
-
     /* Tables */
     table {
       width: 100%;
@@ -543,4 +534,867 @@
             <td><strong>Long</strong></td>
             <td>W00400811</td>
             <td>Stakeholder Analyst / Requirements Gathering</td>
-            <td>Stakeholder analysis, project charter, functional/non-functional requirements, architecture/DFD drafts, and quality assurance.
+            <td>Stakeholder analysis, project charter, functional/non-functional requirements, architecture/DFD drafts, and quality assurance.</td>
+          </tr>
+          <tr>
+            <td><strong>Yusuke</strong></td>
+            <td><strong>Hirata</strong></td>
+            <td>W00418925</td>
+            <td>System Modeler / Designer</td>
+            <td>Use case modeling, process activity diagrams, system workflow logic, and technical design review.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- WEEK 1 -->
+    <section id="week1" class="week-section">
+      <div class="week-header">
+        <h2>Week 1: Project Initiation &amp; Requirements Gathering</h2>
+        <span class="week-tag tag-w1">Week 1 Artifacts</span>
+      </div>
+
+      <h3>1. Stakeholder Analysis</h3>
+      <p>The primary stakeholders for our Ride-Sharing App are <strong>passengers</strong> and <strong>drivers</strong>. Passengers need an easy way to request rides, view estimated fares upfront, and receive live updates regarding their trips. Drivers need access to incoming ride requests, clear pickup and drop-off locations, the ability to accept or decline rides, and visibility into their earnings.</p>
+      <p>One area we prioritized from the start is <strong>pricing transparency</strong>. Ride-sharing fares can often feel unpredictable, so giving passengers a clear, itemized breakdown before they confirm a booking directly improves trust and usability. Secondary stakeholders include <strong>customer support personnel, third-party payment processors, mapping/GPS providers, developers, project sponsors, and regulatory agencies</strong>, each helping keep the platform secure, compliant, and dependable.</p>
+
+      <h3>2. Initial Requirements Gathering</h3>
+      <p>We planned to gather requirements through user feedback, surveys, and market research to make sure our design reflects real rider and driver expectations rather than assumptions. Early functional needs included account registration, pickup and destination entry, upfront fare estimates, ride requests, trip status updates, payment processing, ratings, and customer support. We also discussed optional AI-assisted fare prediction features while keeping our core scope focused on essential booking and payment reliability. Key quality expectations identified in Week 1 included security, accessibility, reliability, performance, ease of use, and data privacy.</p>
+
+      <h3>3. Project Charter</h3>
+      <div class="callout">
+        <strong>Project Vision &amp; Goal:</strong> Design a reliable, easy-to-use ride-sharing application that connects passengers and drivers with transparent upfront pricing, real-time trip tracking, and secure payment handling. We consider the project successful if we clearly document stakeholder-driven requirements and produce a realistic, consistent system design across all architectural, process, and database models.
+      </div>
+
+      <h3>4. Group Roles &amp; Collaboration Approach</h3>
+      <div class="grid-3">
+        <div class="info-card">
+          <h4>Darius Sprye</h4>
+          <span class="role-label">Project Manager / Technical Design</span>
+          <p>Oversees group check-ins, schedules, and weekly submissions using an Agile-style workflow while supporting system diagrams and UI mockups.</p>
+        </div>
+        <div class="info-card purple">
+          <h4>Norma Long</h4>
+          <span class="role-label">Stakeholder Analyst / Requirements</span>
+          <p>Leads stakeholder identification, project charter drafting, functional and non-functional requirements, and cross-document quality assurance.</p>
+        </div>
+        <div class="info-card amber">
+          <h4>Yusuke Hirata</h4>
+          <span class="role-label">System Modeler / Designer</span>
+          <p>Develops use case models and step-by-step activity diagrams to translate written user requirements into clear system workflows.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WEEK 2 -->
+    <section id="week2" class="week-section">
+      <div class="week-header">
+        <h2>Week 2: System Analysis Artifacts</h2>
+        <span class="week-tag tag-w2">Week 2 Artifacts</span>
+      </div>
+
+      <h3>1. Complete Functional &amp; Non-Functional Requirements</h3>
+      <p>Building on Week 1, we finalized <strong>11 Functional Requirements</strong> and <strong>6 Non-Functional Requirements</strong> to guide all subsequent diagrams and database tables:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Requirement Name</th>
+            <th>Description &amp; System Rule</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>FR-01</strong></td><td>Account Registration</td><td>Passengers and drivers can create accounts, log in, and manage profile details.</td></tr>
+          <tr><td><strong>FR-02</strong></td><td>Pickup &amp; Destination</td><td>Passengers enter pickup and destination locations before requesting a ride.</td></tr>
+          <tr><td><strong>FR-03</strong></td><td>Upfront Fare Pricing</td><td>Displays itemized total cost (base, distance, time, fees) before booking. Price stays locked during traffic delays; revised quotes require explicit passenger approval if route/stops change.</td></tr>
+          <tr><td><strong>FR-04</strong></td><td>Ride Requests</td><td>Passengers can submit or cancel ride requests through the mobile app.</td></tr>
+          <tr><td><strong>FR-05</strong></td><td>Driver Acceptance</td><td>Drivers review incoming ride details and choose to accept or decline.</td></tr>
+          <tr><td><strong>FR-06</strong></td><td>Real-Time Trip Tracking</td><td>Passengers view live driver location, vehicle/plate info, and ETA updates.</td></tr>
+          <tr><td><strong>FR-07</strong></td><td>Payments &amp; Retries</td><td>Processes payments via third-party gateway with receipts; failed payments notify the passenger and allow safe retries or support escalation.</td></tr>
+          <tr><td><strong>FR-08</strong></td><td>Ratings &amp; Support</td><td>Users can rate completed trips (1–5) and submit support tickets for issues.</td></tr>
+          <tr><td><strong>FR-09</strong></td><td>Ride History</td><td>Passengers can review past trips, routes, and payment receipts.</td></tr>
+          <tr><td><strong>FR-10</strong></td><td>Driver Earnings</td><td>Drivers can view completed trips and monitor accumulated earnings.</td></tr>
+          <tr><td><strong>FR-11</strong></td><td>Administrator Functions</td><td>Administrators manage user accounts, review support cases, and view system reports.</td></tr>
+        </tbody>
+      </table>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Quality Attribute</th>
+            <th>Non-Functional Requirement Standard</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>NFR-01</strong></td><td>Security</td><td>Protect personal, location, and payment data using encryption and strict access controls; never store raw card numbers.</td></tr>
+          <tr><td><strong>NFR-02</strong></td><td>Ease of Use</td><td>Provide a clean, intuitive interface that riders and drivers can navigate with minimal steps.</td></tr>
+          <tr><td><strong>NFR-03</strong></td><td>Reliability</td><td>Ensure ride matching, status updates, and payment processing run consistently without duplicate charges.</td></tr>
+          <tr><td><strong>NFR-04</strong></td><td>Accessibility</td><td>Support users with visual and physical accessibility needs through clear contrast and readable layouts.</td></tr>
+          <tr><td><strong>NFR-05</strong></td><td>Performance</td><td>Load route previews, fare quotes, and driver updates quickly in real time.</td></tr>
+          <tr><td><strong>NFR-06</strong></td><td>Data Privacy</td><td>Restrict personal and GPS location records strictly to authorized users and services.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>2. Use Case Diagram</h3>
+      <p>Our Use Case Diagram maps out how <strong>Passengers</strong>, <strong>Drivers</strong>, and <strong>Administrators</strong> interact with the Ride-Sharing App system boundary across account management, ride booking, upfront fare approval, driver dispatch, trip tracking, payment processing, and issue reporting.</p>
+      <div class="diagram-box">
+        <svg viewBox="0 0 860 440" xmlns="http://www.w3.org/2000/svg">
+          <rect x="180" y="15" width="500" height="410" rx="14" fill="#ffffff" stroke="#1e3a5f" stroke-width="2.5"/>
+          <text x="430" y="42" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f2942">Ride-Sharing App System Boundary</text>
+
+          <!-- Passenger Actor -->
+          <circle cx="75" cy="145" r="16" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.5"/>
+          <line x1="75" y1="161" x2="75" y2="210" stroke="#1d4ed8" stroke-width="2.5"/>
+          <line x1="48" y1="178" x2="102" y2="178" stroke="#1d4ed8" stroke-width="2.5"/>
+          <line x1="75" y1="210" x2="52" y2="245" stroke="#1d4ed8" stroke-width="2.5"/>
+          <line x1="75" y1="210" x2="98" y2="245" stroke="#1d4ed8" stroke-width="2.5"/>
+          <text x="75" y="268" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f2942">Passenger</text>
+
+          <!-- Driver Actor -->
+          <circle cx="785" cy="120" r="16" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.5"/>
+          <line x1="785" y1="136" x2="785" y2="185" stroke="#0d9488" stroke-width="2.5"/>
+          <line x1="758" y1="153" x2="812" y2="153" stroke="#0d9488" stroke-width="2.5"/>
+          <line x1="785" y1="185" x2="762" y2="220" stroke="#0d9488" stroke-width="2.5"/>
+          <line x1="785" y1="185" x2="808" y2="220" stroke="#0d9488" stroke-width="2.5"/>
+          <text x="785" y="243" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f2942">Driver</text>
+
+          <!-- Admin Actor -->
+          <circle cx="785" cy="300" r="16" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+          <line x1="785" y1="316" x2="785" y2="355" stroke="#d97706" stroke-width="2.5"/>
+          <line x1="762" y1="330" x2="808" y2="330" stroke="#d97706" stroke-width="2.5"/>
+          <line x1="785" y1="355" x2="765" y2="385" stroke="#d97706" stroke-width="2.5"/>
+          <line x1="785" y1="355" x2="805" y2="385" stroke="#d97706" stroke-width="2.5"/>
+          <text x="785" y="406" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f2942">Administrator</text>
+
+          <!-- Shared Register/Login -->
+          <ellipse cx="430" cy="72" rx="95" ry="18" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+          <text x="430" y="77" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">Register / Log In</text>
+          <line x1="105" y1="165" x2="338" y2="75" stroke="#64748b" stroke-width="1.4"/>
+          <line x1="755" y1="145" x2="522" y2="75" stroke="#64748b" stroke-width="1.4"/>
+
+          <!-- Passenger Use Cases -->
+          <g fill="#eff6ff" stroke="#2563eb" stroke-width="1.6">
+            <ellipse cx="305" cy="115" rx="95" ry="17"/>
+            <ellipse cx="305" cy="158" rx="95" ry="17"/>
+            <ellipse cx="305" cy="201" rx="95" ry="17"/>
+            <ellipse cx="305" cy="244" rx="95" ry="17"/>
+            <ellipse cx="305" cy="287" rx="95" ry="17"/>
+            <ellipse cx="305" cy="330" rx="95" ry="17"/>
+            <ellipse cx="305" cy="373" rx="95" ry="17"/>
+          </g>
+          <g text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">
+            <text x="305" y="119">Set Pickup &amp; Destination</text>
+            <text x="305" y="162">Approve Upfront Fare</text>
+            <text x="305" y="205">Request / Cancel Ride</text>
+            <text x="305" y="248">Track Driver &amp; ETA</text>
+            <text x="305" y="291">Pay for Completed Ride</text>
+            <text x="305" y="334">View Ride History</text>
+            <text x="305" y="377">Rate Trip / Report Issue</text>
+          </g>
+          <g stroke="#64748b" stroke-width="1.3">
+            <line x1="105" y1="175" x2="210" y2="115"/>
+            <line x1="105" y1="180" x2="210" y2="158"/>
+            <line x1="105" y1="185" x2="210" y2="201"/>
+            <line x1="105" y1="190" x2="210" y2="244"/>
+            <line x1="105" y1="195" x2="210" y2="287"/>
+            <line x1="105" y1="200" x2="210" y2="330"/>
+            <line x1="105" y1="205" x2="210" y2="373"/>
+          </g>
+
+          <!-- Driver Use Cases -->
+          <g fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6">
+            <ellipse cx="555" cy="120" rx="95" ry="17"/>
+            <ellipse cx="555" cy="165" rx="95" ry="17"/>
+            <ellipse cx="555" cy="210" rx="95" ry="17"/>
+            <ellipse cx="555" cy="255" rx="95" ry="17"/>
+          </g>
+          <g text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">
+            <text x="555" y="124">Review Ride Request</text>
+            <text x="555" y="169">Accept / Decline Ride</text>
+            <text x="555" y="214">Update Trip Status</text>
+            <text x="555" y="259">View Earnings &amp; Trips</text>
+          </g>
+          <g stroke="#64748b" stroke-width="1.3">
+            <line x1="755" y1="150" x2="650" y2="120"/>
+            <line x1="755" y1="155" x2="650" y2="165"/>
+            <line x1="755" y1="160" x2="650" y2="210"/>
+            <line x1="755" y1="165" x2="650" y2="255"/>
+          </g>
+
+          <!-- Admin Use Cases -->
+          <g fill="#fffbeb" stroke="#d97706" stroke-width="1.6">
+            <ellipse cx="555" cy="325" rx="95" ry="17"/>
+            <ellipse cx="555" cy="370" rx="95" ry="17"/>
+          </g>
+          <g text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">
+            <text x="555" y="329">Manage User Accounts</text>
+            <text x="555" y="374">Review Issues &amp; Reports</text>
+          </g>
+          <g stroke="#64748b" stroke-width="1.3">
+            <line x1="755" y1="335" x2="650" y2="325"/>
+            <line x1="755" y1="345" x2="650" y2="370"/>
+          </g>
+        </svg>
+        <div class="diagram-caption">Figure 2.1 — Ride-Sharing App Use Case Diagram (Passengers, Drivers, and Administrators)</div>
+      </div>
+
+      <h3>3. Activity Diagrams for Key Processes</h3>
+      <p>We modeled three core workflows with explicit decision branches and exception handling:</p>
+      <ul>
+        <li><strong>Activity 1 — Passenger Requests a Ride:</strong> Passenger enters pickup/destination &rarr; system calculates upfront fare breakdown &rarr; passenger approves or revises/cancels &rarr; approved quote is locked and driver search begins.</li>
+        <li><strong>Activity 2 — Driver Accepts or Declines a Ride:</strong> System sends ride offer to an available driver &rarr; driver reviews trip and upfront fare &rarr; if accepted, passenger receives confirmation and ETA tracking; if declined, system automatically searches for the next eligible driver.</li>
+        <li><strong>Activity 3 — Trip Completion and Payment:</strong> Driver marks trip complete &rarr; system verifies whether original or approved revised fare applies &rarr; sends authorization request to payment processor &rarr; if successful, issues receipt and rating/support options; if failed, notifies passenger to retry payment or contact support.</li>
+      </ul>
+      <div class="diagram-box">
+        <svg viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+            </marker>
+          </defs>
+
+          <!-- Column 1: Request Ride -->
+          <rect x="10" y="10" width="280" height="300" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+          <text x="150" y="32" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f2942">Activity 1: Request Ride</text>
+          <circle cx="150" cy="52" r="7" fill="#0f2942"/>
+          <line x1="150" y1="59" x2="150" y2="76" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <rect x="45" y="78" width="210" height="32" rx="6" fill="#ffffff" stroke="#2563eb"/>
+          <text x="150" y="98" text-anchor="middle" font-size="11" fill="#1e293b">Enter Pickup &amp; Destination</text>
+          <line x1="150" y1="110" x2="150" y2="128" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <rect x="45" y="130" width="210" height="32" rx="6" fill="#ffffff" stroke="#2563eb"/>
+          <text x="150" y="150" text-anchor="middle" font-size="11" fill="#1e293b">Show Itemized Upfront Fare</text>
+          <line x1="150" y1="162" x2="150" y2="180" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <polygon points="150,182 205,204 150,226 95,204" fill="#fef3c7" stroke="#d97706"/>
+          <text x="150" y="208" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#92400e">Approve Fare?</text>
+          <text x="72" y="200" font-size="10" fill="#b91c1c">No &rarr; Cancel</text>
+          <text x="160" y="240" font-size="10" fill="#047857">Yes</text>
+          <line x1="150" y1="226" x2="150" y2="248" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <rect x="35" y="250" width="230" height="34" rx="6" fill="#dbeafe" stroke="#1d4ed8"/>
+          <text x="150" y="271" text-anchor="middle" font-size="11" font-weight="600" fill="#0f2942">Lock Fare &amp; Search Drivers</text>
+
+          <!-- Column 2: Driver Accept/Decline -->
+          <rect x="310" y="10" width="280" height="300" rx="10" fill="#f0fdfa" stroke="#5eead4"/>
+          <text x="450" y="32" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f2942">Activity 2: Driver Response</text>
+          <circle cx="450" cy="52" r="7" fill="#0f2942"/>
+          <line x1="450" y1="59" x2="450" y2="76" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <rect x="345" y="78" width="210" height="32" rx="6" fill="#ffffff" stroke="#0d9488"/>
+          <text x="450" y="98" text-anchor="middle" font-size="11" fill="#1e293b">Send Request to Driver</text>
+          <line x1="450" y1="110" x2="450" y2="128" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <rect x="345" y="130" width="210" height="32" rx="6" fill="#ffffff" stroke="#0d9488"/>
+          <text x="450" y="150" text-anchor="middle" font-size="11" fill="#1e293b">Driver Reviews Route &amp; Fare</text>
+          <line x1="450" y1="162" x2="450" y2="180" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <polygon points="450,182 505,204 450,226 395,204" fill="#fef3c7" stroke="#d97706"/>
+          <text x="450" y="208" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#92400e">Accept Ride?</text>
+          <text x="342" y="200" font-size="10" fill="#b91c1c">No &rarr; Re-match</text>
+          <text x="460" y="240" font-size="10" fill="#047857">Yes</text>
+          <line x1="450" y1="226" x2="450" y2="248" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <rect x="335" y="250" width="230" height="34" rx="6" fill="#ccfbf1" stroke="#0d9488"/>
+          <text x="450" y="271" text-anchor="middle" font-size="11" font-weight="600" fill="#0f2942">Confirm &amp; Track Driver ETA</text>
+
+          <!-- Column 3: Payment -->
+          <rect x="610" y="10" width="280" height="300" rx="10" fill="#fffbeb" stroke="#fcd34d"/>
+          <text x="750" y="32" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f2942">Activity 3: Trip &amp; Payment</text>
+          <circle cx="750" cy="52" r="7" fill="#0f2942"/>
+          <line x1="750" y1="59" x2="750" y2="76" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <rect x="645" y="78" width="210" height="32" rx="6" fill="#ffffff" stroke="#d97706"/>
+          <text x="750" y="98" text-anchor="middle" font-size="11" fill="#1e293b">Mark Trip Completed</text>
+          <line x1="750" y1="110" x2="750" y2="128" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <rect x="645" y="130" width="210" height="32" rx="6" fill="#ffffff" stroke="#d97706"/>
+          <text x="750" y="150" text-anchor="middle" font-size="11" fill="#1e293b">Charge Approved Fare</text>
+          <line x1="750" y1="162" x2="750" y2="180" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <polygon points="750,182 805,204 750,226 695,204" fill="#fee2e2" stroke="#e11d48"/>
+          <text x="750" y="208" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#9f1239">Paid?</text>
+          <text x="632" y="200" font-size="10" fill="#b91c1c">No &rarr; Retry/Help</text>
+          <text x="760" y="240" font-size="10" fill="#047857">Yes</text>
+          <line x1="750" y1="226" x2="750" y2="248" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <rect x="635" y="250" width="230" height="34" rx="6" fill="#fef3c7" stroke="#d97706"/>
+          <text x="750" y="271" text-anchor="middle" font-size="11" font-weight="600" fill="#0f2942">Issue Receipt &amp; Rate Driver</text>
+        </svg>
+        <div class="diagram-caption">Figure 2.2 — Activity Diagrams 1, 2, and 3 (Booking, Driver Matching, and Payment Processing)</div>
+      </div>
+
+      <h3>4. Initial System Context Diagram</h3>
+      <p>Established the central system boundary surrounded by five external entities: Passengers, Drivers, Mapping/GPS Service, Payment Processing Service, and System Administrators.</p>
+    </section>
+
+    <!-- WEEK 3 -->
+    <section id="week3" class="week-section">
+      <div class="week-header">
+        <h2>Week 3: High-Level Design Artifacts</h2>
+        <span class="week-tag tag-w3">Week 3 Artifacts</span>
+      </div>
+
+      <h3>1. Refined System Context Diagram</h3>
+      <p>Refined the data exchanges crossing the system boundary: trip requests, locations, and fare approvals from Passengers; availability, accept/decline responses, and GPS updates from Drivers; route, distance, and ETA data from the Mapping/GPS Service; payment authorization and transaction references from the Payment Processor; and account/support actions from Administrators.</p>
+      <div class="diagram-box">
+        <svg viewBox="0 0 860 320" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a5f"/>
+            </marker>
+          </defs>
+
+          <!-- Center System -->
+          <rect x="315" y="110" width="230" height="90" rx="14" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+          <text x="430" y="150" text-anchor="middle" font-size="14" font-weight="bold" fill="#064e3b">0 RIDE-SHARING SYSTEM</text>
+          <text x="430" y="170" text-anchor="middle" font-size="12" fill="#065f46">System Boundary</text>
+
+          <!-- Passenger -->
+          <rect x="25" y="30" width="170" height="55" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="110" y="62" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f2942">Passenger</text>
+          <line x1="195" y1="48" x2="315" y2="128" stroke="#1e3a5f" stroke-width="1.5" marker-end="url(#arr2)"/>
+          <text x="245" y="75" text-anchor="middle" font-size="10" fill="#1e293b">Request, Fare Approval</text>
+          <line x1="315" y1="145" x2="195" y2="72" stroke="#1e3a5f" stroke-width="1.5" marker-end="url(#arr2)"/>
+          <text x="230" y="128" text-anchor="middle" font-size="10" fill="#1e293b">Quote, Status, Receipt</text>
+
+          <!-- Administrator -->
+          <rect x="25" y="225" width="170" height="55" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="110" y="257" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f2942">Administrator</text>
+          <line x1="195" y1="240" x2="315" y2="180" stroke="#1e3a5f" stroke-width="1.5" marker-end="url(#arr2)"/>
+          <text x="235" y="200" text-anchor="middle" font-size="10" fill="#1e293b">Account/Support Actions</text>
+          <line x1="315" y1="195" x2="195" y2="262" stroke="#1e3a5f" stroke-width="1.5" marker-end="url(#arr2)"/>
+          <text x="265" y="252" text-anchor="middle" font-size="10" fill="#1e293b">Reports, Case Details</text>
+
+          <!-- Driver -->
+          <rect x="665" y="20" width="170" height="50" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="750" y="50" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f2942">Driver</text>
+          <line x1="665" y1="38" x2="545" y2="122" stroke="#1e3a5f" stroke-width="1.5" marker-end="url(#arr2)"/>
+          <text x="615" y="65" text-anchor="middle" font-size="10" fill="#1e293b">Availability, Accept/Decline</text>
+          <line x1="545" y1="138" x2="665" y2="58" stroke="#1e3a5f" stroke-width="1.5" marker-end="url(#arr2)"/>
+          <text x="630" y="112" text-anchor="middle" font-size="10" fill="#1e293b">Ride Offers, Pickup Info</text>
+
+          <!-- Mapping / GPS -->
+          <rect x="665" y="130" width="170" height="50" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="750" y="160" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f2942">Mapping / GPS</text>
+          <line x1="545" y1="148" x2="665" y2="148" stroke="#1e3a5f" stroke-width="1.5" marker-end="url(#arr2)"/>
+          <text x="605" y="142" text-anchor="middle" font-size="10" fill="#1e293b">Route Query</text>
+          <line x1="665" y1="166" x2="545" y2="166" stroke="#1e3a5f" stroke-width="1.5" marker-end="url(#arr2)"/>
+          <text x="605" y="180" text-anchor="middle" font-size="10" fill="#1e293b">Distance, ETA</text>
+
+          <!-- Payment Processor -->
+          <rect x="665" y="240" width="170" height="50" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="750" y="270" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f2942">Payment Processor</text>
+          <line x1="545" y1="185" x2="665" y2="255" stroke="#1e3a5f" stroke-width="1.5" marker-end="url(#arr2)"/>
+          <text x="625" y="212" text-anchor="middle" font-size="10" fill="#1e293b">Fare Authorization</text>
+          <line x1="665" y1="275" x2="545" y2="198" stroke="#1e3a5f" stroke-width="1.5" marker-end="url(#arr2)"/>
+          <text x="590" y="260" text-anchor="middle" font-size="10" fill="#1e293b">Outcome, Ref ID</text>
+        </svg>
+        <div class="diagram-caption">Figure 3.1 — System Context Diagram (01): Single System Boundary &amp; 5 External Participants</div>
+      </div>
+
+      <h3>2. High-Level Architecture Diagram</h3>
+      <p>Organizes the platform into logical layers: <strong>Presentation Layer</strong> (Passenger Mobile UI, Driver Mobile UI, Administrator Interface), <strong>Application Server / API Layer</strong>, <strong>Core Service Modules</strong> (Accounts &amp; Authentication, Ride Request &amp; Matching, Fare Quote &amp; Approval, Trip Status &amp; Location, Payments &amp; Receipts, Ratings &amp; Support), <strong>Application Database</strong>, and <strong>External APIs</strong> (Mapping/GPS and Payment Processor).</p>
+      <div class="diagram-box">
+        <svg viewBox="0 0 880 340" xmlns="http://www.w3.org/2000/svg">
+          <!-- Top UI Layer -->
+          <rect x="40" y="15" width="220" height="44" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+          <text x="150" y="42" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0f2942">Passenger Mobile UI</text>
+
+          <rect x="330" y="15" width="220" height="44" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+          <text x="440" y="42" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0f2942">Driver Mobile UI</text>
+
+          <rect x="620" y="15" width="220" height="44" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+          <text x="730" y="42" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#0f2942">Administrator Interface</text>
+
+          <line x1="150" y1="59" x2="360" y2="95" stroke="#475569" stroke-width="1.5"/>
+          <line x1="440" y1="59" x2="440" y2="95" stroke="#475569" stroke-width="1.5"/>
+          <line x1="730" y1="59" x2="520" y2="95" stroke="#475569" stroke-width="1.5"/>
+
+          <!-- App Server / API -->
+          <rect x="240" y="95" width="400" height="48" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+          <text x="440" y="124" text-anchor="middle" font-size="14" font-weight="bold" fill="#4c1d95">APPLICATION SERVER / API</text>
+
+          <!-- 6 Core Services -->
+          <g fill="#d1fae5" stroke="#059669" stroke-width="1.5">
+            <rect x="20" y="175" width="130" height="48" rx="8"/>
+            <rect x="162" y="175" width="130" height="48" rx="8"/>
+            <rect x="304" y="175" width="130" height="48" rx="8"/>
+            <rect x="446" y="175" width="130" height="48" rx="8"/>
+            <rect x="588" y="175" width="130" height="48" rx="8"/>
+            <rect x="730" y="175" width="130" height="48" rx="8"/>
+          </g>
+          <g text-anchor="middle" font-size="11" font-weight="600" fill="#064e3b">
+            <text x="85" y="196">Accounts &amp;</text><text x="85" y="211">Authentication</text>
+            <text x="227" y="196">Ride Request &amp;</text><text x="227" y="211">Matching</text>
+            <text x="369" y="196">Fare Quote &amp;</text><text x="369" y="211">Approval</text>
+            <text x="511" y="196">Trip Status &amp;</text><text x="511" y="211">Location</text>
+            <text x="653" y="196">Payments &amp;</text><text x="653" y="211">Receipts</text>
+            <text x="795" y="196">Ratings &amp;</text><text x="795" y="211">Support</text>
+          </g>
+
+          <g stroke="#64748b" stroke-width="1.3">
+            <line x1="300" y1="143" x2="85" y2="175"/>
+            <line x1="350" y1="143" x2="227" y2="175"/>
+            <line x1="410" y1="143" x2="369" y2="175"/>
+            <line x1="470" y1="143" x2="511" y2="175"/>
+            <line x1="530" y1="143" x2="653" y2="175"/>
+            <line x1="580" y1="143" x2="795" y2="175"/>
+          </g>
+
+          <!-- Bottom Layer: External APIs + Database -->
+          <rect x="20" y="262" width="180" height="58" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+          <text x="110" y="288" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f2942">Mapping / GPS</text>
+          <text x="110" y="304" text-anchor="middle" font-size="11" fill="#1e3a5f">External API</text>
+
+          <rect x="220" y="262" width="440" height="58" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="440" y="286" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#78350f">APPLICATION DATABASE (8 Entities)</text>
+          <text x="440" y="305" text-anchor="middle" font-size="10.5" fill="#92400e">Passenger · Driver · Ride · FareQuote · RideStop · Payment · Rating · SupportTicket</text>
+
+          <rect x="680" y="262" width="180" height="58" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+          <text x="770" y="288" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#0f2942">Payment Processor</text>
+          <text x="770" y="304" text-anchor="middle" font-size="11" fill="#1e3a5f">External API</text>
+
+          <line x1="227" y1="223" x2="120" y2="262" stroke="#475569" stroke-width="1.4"/>
+          <line x1="440" y1="223" x2="440" y2="262" stroke="#475569" stroke-width="1.6"/>
+          <line x1="653" y1="223" x2="760" y2="262" stroke="#475569" stroke-width="1.4"/>
+        </svg>
+        <div class="diagram-caption">Figure 3.2 — High-Level System Architecture Diagram (02): Logical Layers &amp; Integrations</div>
+      </div>
+
+      <h3>3. Initial Data Flow Diagrams &amp; User Interface Mockups</h3>
+      <p>Introduced the Context-Level and Level 1 DFDs alongside mobile wireframes for the Passenger booking journey and Driver dispatch controls.</p>
+    </section>
+
+    <!-- WEEK 4 -->
+    <section id="week4" class="week-section">
+      <div class="week-header">
+        <h2>Week 4: Detailed Design Artifacts</h2>
+        <span class="week-tag tag-w4">Week 4 Artifacts</span>
+      </div>
+
+      <h3>1. Complete Level 1 Data Flow Diagram (DFD)</h3>
+      <p>Finalized the Level 0 Context DFD and Level 1 DFD with named data flows and four logical data stores: <strong>D1 User Records</strong> (Passenger/Driver), <strong>D2 Ride Records</strong> (Ride/FareQuote/RideStop), <strong>D3 Payment Records</strong> (Payment attempts), and <strong>D4 Feedback / Support</strong> (Rating/SupportTicket).</p>
+      <div class="diagram-box">
+        <svg viewBox="0 0 900 320" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+            </marker>
+          </defs>
+
+          <!-- External Entities Top Row -->
+          <g fill="#eff6ff" stroke="#2563eb" stroke-width="1.5">
+            <rect x="20" y="15" width="150" height="36" rx="6"/>
+            <rect x="195" y="15" width="150" height="36" rx="6"/>
+            <rect x="375" y="15" width="150" height="36" rx="6"/>
+            <rect x="555" y="15" width="150" height="36" rx="6"/>
+            <rect x="730" y="15" width="150" height="36" rx="6"/>
+          </g>
+          <g text-anchor="middle" font-size="11" font-weight="bold" fill="#0f2942">
+            <text x="95" y="37">PASSENGER</text>
+            <text x="270" y="37">PASSENGER + GPS</text>
+            <text x="450" y="37">DRIVER</text>
+            <text x="630" y="37">PAYMENT GATEWAY</text>
+            <text x="805" y="37">PASSENGER + ADMIN</text>
+          </g>
+
+          <!-- 5 Processes Middle Row -->
+          <g fill="#d1fae5" stroke="#059669" stroke-width="2">
+            <rect x="20" y="115" width="150" height="60" rx="10"/>
+            <rect x="195" y="115" width="150" height="60" rx="10"/>
+            <rect x="375" y="115" width="150" height="60" rx="10"/>
+            <rect x="555" y="115" width="150" height="60" rx="10"/>
+            <rect x="730" y="115" width="150" height="60" rx="10"/>
+          </g>
+          <g text-anchor="middle" font-size="11" font-weight="bold" fill="#064e3b">
+            <text x="95" y="140">1.0 Manage</text><text x="95" y="156">Accounts</text>
+            <text x="270" y="140">2.0 Request Ride</text><text x="270" y="156">&amp; Upfront Fare</text>
+            <text x="450" y="140">3.0 Match Driver</text><text x="450" y="156">&amp; Track Trip</text>
+            <text x="630" y="140">4.0 Process</text><text x="630" y="156">Payment</text>
+            <text x="805" y="140">5.0 Ratings &amp;</text><text x="805" y="156">Support</text>
+          </g>
+
+          <!-- Process-to-Process Arrows -->
+          <line x1="345" y1="145" x2="375" y2="145" stroke="#334155" stroke-width="1.6" marker-end="url(#arr3)"/>
+          <line x1="525" y1="145" x2="555" y2="145" stroke="#334155" stroke-width="1.6" marker-end="url(#arr3)"/>
+
+          <!-- Vertical Arrows Top <-> Process -->
+          <g stroke="#475569" stroke-width="1.4" marker-end="url(#arr3)">
+            <line x1="95" y1="51" x2="95" y2="115"/>
+            <line x1="270" y1="51" x2="270" y2="115"/>
+            <line x1="450" y1="51" x2="450" y2="115"/>
+            <line x1="630" y1="51" x2="630" y2="115"/>
+            <line x1="805" y1="51" x2="805" y2="115"/>
+          </g>
+
+          <!-- Data Stores Bottom Row -->
+          <g fill="#fef3c7" stroke="#d97706" stroke-width="1.8">
+            <rect x="20" y="235" width="150" height="55" rx="6"/>
+            <rect x="195" y="235" width="330" height="55" rx="6"/>
+            <rect x="555" y="235" width="150" height="55" rx="6"/>
+            <rect x="730" y="235" width="150" height="55" rx="6"/>
+          </g>
+          <g text-anchor="middle" font-size="10.5" font-weight="bold" fill="#78350f">
+            <text x="95" y="258">D1 USER RECORDS</text><text x="95" y="274" font-weight="normal">Passenger / Driver</text>
+            <text x="360" y="258">D2 RIDE RECORDS (Shared Logical Store)</text><text x="360" y="274" font-weight="normal">Ride · FareQuote · RideStop</text>
+            <text x="630" y="258">D3 PAYMENTS</text><text x="630" y="274" font-weight="normal">Payment Attempts</text>
+            <text x="805" y="258">D4 FEEDBACK</text><text x="805" y="274" font-weight="normal">Rating / SupportTicket</text>
+          </g>
+
+          <!-- Vertical Arrows Process <-> Data Stores -->
+          <g stroke="#475569" stroke-width="1.4" marker-end="url(#arr3)">
+            <line x1="95" y1="175" x2="95" y2="235"/>
+            <line x1="270" y1="175" x2="270" y2="235"/>
+            <line x1="450" y1="175" x2="450" y2="235"/>
+            <line x1="630" y1="175" x2="630" y2="235"/>
+            <line x1="805" y1="175" x2="805" y2="235"/>
+          </g>
+        </svg>
+        <div class="diagram-caption">Figure 4.1 — Level 1 Data Flow Diagram (04): Core Processes (1.0–5.0) &amp; Data Stores (D1–D4)</div>
+      </div>
+
+      <h3>2. Entity-Relationship Diagram (8-Entity Relational Model)</h3>
+      <p>Expanded our database schema from five to <strong>eight normalized entities</strong> to support fare quote revision history, multi-stop trips, payment retry tracking, driver ratings, and support tickets:</p>
+      <div class="diagram-box">
+        <svg viewBox="0 0 900 390" xmlns="http://www.w3.org/2000/svg">
+          <!-- PASSENGER -->
+          <rect x="20" y="20" width="185" height="95" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+          <rect x="20" y="20" width="185" height="24" rx="4" fill="#fde68a"/>
+          <text x="112" y="36" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#78350f">PASSENGER</text>
+          <text x="30" y="58" font-size="10" fill="#1e293b">passenger_id : UUID [PK]</text>
+          <text x="30" y="73" font-size="10" fill="#1e293b">name : VARCHAR(100)</text>
+          <text x="30" y="88" font-size="10" fill="#1e293b">email : VARCHAR(254)</text>
+          <text x="30" y="103" font-size="10" fill="#1e293b">phone : VARCHAR(20)</text>
+
+          <!-- DRIVER -->
+          <rect x="235" y="20" width="185" height="95" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+          <rect x="235" y="20" width="185" height="24" rx="4" fill="#fde68a"/>
+          <text x="327" y="36" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#78350f">DRIVER</text>
+          <text x="245" y="58" font-size="10" fill="#1e293b">driver_id : UUID [PK]</text>
+          <text x="245" y="73" font-size="10" fill="#1e293b">name : VARCHAR(100)</text>
+          <text x="245" y="88" font-size="10" fill="#1e293b">vehicle_plate : VARCHAR(20)</text>
+          <text x="245" y="103" font-size="10" fill="#1e293b">availability : BOOLEAN</text>
+
+          <!-- FAREQUOTE -->
+          <rect x="465" y="15" width="205" height="125" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+          <rect x="465" y="15" width="205" height="24" rx="4" fill="#fde68a"/>
+          <text x="567" y="31" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#78350f">FAREQUOTE</text>
+          <text x="475" y="52" font-size="10" fill="#1e293b">fare_id : UUID [PK]</text>
+          <text x="475" y="66" font-size="10" fill="#1e293b">ride_id : UUID [FK]</text>
+          <text x="475" y="80" font-size="10" fill="#1e293b">quoted_total : DECIMAL(10,2)</text>
+          <text x="475" y="94" font-size="10" fill="#1e293b">base / distance / time / fees</text>
+          <text x="475" y="108" font-size="10" fill="#1e293b">approval_status : VARCHAR(20)</text>
+          <text x="475" y="122" font-size="10" fill="#1e293b">revision_number : INTEGER</text>
+
+          <!-- RIDESTOP -->
+          <rect x="700" y="145" width="180" height="95" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+          <rect x="700" y="145" width="180" height="24" rx="4" fill="#fde68a"/>
+          <text x="790" y="161" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#78350f">RIDESTOP</text>
+          <text x="710" y="183" font-size="10" fill="#1e293b">stop_id : UUID [PK]</text>
+          <text x="710" y="198" font-size="10" fill="#1e293b">ride_id : UUID [FK]</text>
+          <text x="710" y="213" font-size="10" fill="#1e293b">stop_order : INTEGER</text>
+          <text x="710" y="228" font-size="10" fill="#1e293b">address : VARCHAR(255)</text>
+
+          <!-- RIDE (Center) -->
+          <rect x="295" y="145" width="245" height="125" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.2"/>
+          <rect x="295" y="145" width="245" height="24" rx="4" fill="#bfdbfe"/>
+          <text x="417" y="161" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f2942">RIDE (Central Entity)</text>
+          <text x="305" y="183" font-size="10" fill="#1e293b">ride_id : UUID [PK]</text>
+          <text x="305" y="197" font-size="10" fill="#1e293b">passenger_id : UUID [FK]</text>
+          <text x="305" y="211" font-size="10" fill="#1e293b">driver_id : UUID [FK, nullable]</text>
+          <text x="305" y="225" font-size="10" fill="#1e293b">pickup / destination_address</text>
+          <text x="305" y="239" font-size="10" fill="#1e293b">status : VARCHAR(30)</text>
+          <text x="305" y="253" font-size="10" fill="#1e293b">approved_fare_id : UUID [FK]</text>
+
+          <!-- SUPPORTTICKET -->
+          <rect x="20" y="280" width="205" height="95" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+          <rect x="20" y="280" width="205" height="24" rx="4" fill="#fde68a"/>
+          <text x="122" y="296" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#78350f">SUPPORTTICKET</text>
+          <text x="30" y="318" font-size="10" fill="#1e293b">ticket_id : UUID [PK]</text>
+          <text x="30" y="332" font-size="10" fill="#1e293b">ride_id / passenger_id [FK]</text>
+          <text x="30" y="346" font-size="10" fill="#1e293b">category : VARCHAR(40)</text>
+          <text x="30" y="360" font-size="10" fill="#1e293b">status : Open/In Progress/Resolved</text>
+
+          <!-- RATING -->
+          <rect x="315" y="290" width="205" height="90" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+          <rect x="315" y="290" width="205" height="24" rx="4" fill="#fde68a"/>
+          <text x="417" y="306" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#78350f">RATING</text>
+          <text x="325" y="328" font-size="10" fill="#1e293b">rating_id : UUID [PK]</text>
+          <text x="325" y="342" font-size="10" fill="#1e293b">ride_id / passenger_id / driver_id</text>
+          <text x="325" y="356" font-size="10" fill="#1e293b">score : INTEGER (1–5)</text>
+          <text x="325" y="370" font-size="10" fill="#1e293b">comments : TEXT</text>
+
+          <!-- PAYMENT -->
+          <rect x="615" y="280" width="225" height="95" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+          <rect x="615" y="280" width="225" height="24" rx="4" fill="#fde68a"/>
+          <text x="727" y="296" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#78350f">PAYMENT</text>
+          <text x="625" y="318" font-size="10" fill="#1e293b">payment_id : UUID [PK]</text>
+          <text x="625" y="332" font-size="10" fill="#1e293b">ride_id [FK] · fare_id [FK]</text>
+          <text x="625" y="346" font-size="10" fill="#1e293b">amount : DECIMAL(10,2)</text>
+          <text x="625" y="360" font-size="10" fill="#1e293b">status : Pending/Success/Failed</text>
+
+          <!-- Relationship Connectors -->
+          <g stroke="#475569" stroke-width="1.6" fill="none">
+            <path d="M 112 115 L 112 195 L 295 195"/>
+            <path d="M 327 115 L 327 145"/>
+            <path d="M 510 140 L 510 145"/>
+            <path d="M 540 190 L 700 190"/>
+            <path d="M 295 245 L 122 245 L 122 280"/>
+            <path d="M 417 270 L 417 290"/>
+            <path d="M 540 245 L 727 245 L 727 280"/>
+          </g>
+        </svg>
+        <div class="diagram-caption">Figure 4.2 — Eight-Entity Relationship Diagram (05): Primary Keys, Foreign Keys &amp; Cardinality</div>
+      </div>
+
+      <h3>3. Finalized User Interface Designs</h3>
+      <p>Paired the three Passenger screens with the finalized <strong>Driver Request Screen</strong>, keeping transparent upfront pricing ($18.50) visible to both riders and drivers before confirmation:</p>
+      <div class="mockup-grid">
+        <!-- Screen 1 -->
+        <div class="phone-frame">
+          <div>
+            <div class="phone-top">
+              <span class="phone-brand">ride.</span>
+              <span class="phone-tag">PASSENGER 01</span>
+            </div>
+            <div class="phone-body">
+              <h4>Where are you going?</h4>
+              <div class="phone-sub">Plan your ride before you confirm.</div>
+              <div class="ui-input">&#9679; Pickup location</div>
+              <div class="ui-input">&#9673; Where to?</div>
+              <div class="ui-map">MAP PREVIEW<br/>Pickup &rarr; Destination</div>
+              <div class="ui-btn">Review upfront price &rarr;</div>
+            </div>
+          </div>
+          <div class="phone-nav">Home &nbsp;·&nbsp; Trips &nbsp;·&nbsp; Profile</div>
+        </div>
+
+        <!-- Screen 2 -->
+        <div class="phone-frame">
+          <div>
+            <div class="phone-top">
+              <span class="phone-brand">ride.</span>
+              <span class="phone-tag">PASSENGER 02</span>
+            </div>
+            <div class="phone-body">
+              <h4>Your upfront fare</h4>
+              <div class="phone-sub">Review the total before booking.</div>
+              <div class="ui-fare-card">
+                <div style="font-size:0.75rem; font-weight:700; color:#1e3a5f;">Fixed upfront price</div>
+                <div class="ui-price">$18.50</div>
+                <div style="font-size:0.74rem; color:#334155;">
+                  Base fare: $5.00<br/>
+                  Distance: $9.00<br/>
+                  Travel time: $3.00<br/>
+                  Other fees: $1.50
+                </div>
+              </div>
+              <div class="ui-btn">Approve fare &amp; request ride</div>
+            </div>
+          </div>
+          <div class="phone-nav">Home &nbsp;·&nbsp; Trips &nbsp;·&nbsp; Profile</div>
+        </div>
+
+        <!-- Screen 3 -->
+        <div class="phone-frame">
+          <div>
+            <div class="phone-top">
+              <span class="phone-brand">ride.</span>
+              <span class="phone-tag">PASSENGER 03</span>
+            </div>
+            <div class="phone-body">
+              <h4>Driver is on the way</h4>
+              <div class="phone-sub">Ride confirmed · Driver assigned</div>
+              <div class="ui-map">LIVE ROUTE MAP<br/>Driver &bull; Pickup &bull; ETA</div>
+              <div class="ui-input">Vehicle details &bull; Plate number</div>
+              <div class="ui-fare-card" style="text-align:center; padding:8px;">
+                <strong>Estimated arrival: 6 minutes</strong><br/>
+                <span style="font-size:0.75rem;">Approved fare: $18.50 (fixed)</span>
+              </div>
+            </div>
+          </div>
+          <div class="phone-nav">Home &nbsp;·&nbsp; Trips &nbsp;·&nbsp; Profile</div>
+        </div>
+
+        <!-- Screen 4: Driver -->
+        <div class="phone-frame">
+          <div>
+            <div class="phone-top driver">
+              <span class="phone-brand">ride.</span>
+              <span class="phone-tag">DRIVER REQUEST</span>
+            </div>
+            <div class="phone-body">
+              <h4>New ride request</h4>
+              <div class="phone-sub">Review trip details before accepting.</div>
+              <div class="ui-input">Passenger: Example rider</div>
+              <div class="ui-input">Pickup: Example pickup location</div>
+              <div class="ui-input">Destination: Example drop-off</div>
+              <div class="ui-fare-card" style="background:#fef3c7; border-color:#f59e0b;">
+                <strong>Agreed upfront fare: $18.50</strong>
+              </div>
+              <div class="ui-btn-row">
+                <div class="ui-btn-accept">ACCEPT RIDE</div>
+                <div class="ui-btn-decline">DECLINE</div>
+              </div>
+            </div>
+          </div>
+          <div class="phone-nav">Requests &nbsp;·&nbsp; Earnings &nbsp;·&nbsp; Profile</div>
+        </div>
+      </div>
+
+      <h3>4. Data Dictionary</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Entity</th>
+            <th>Key Fields &amp; Data Types</th>
+            <th>Constraints &amp; Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Passenger</strong></td>
+            <td><code>passenger_id</code> (UUID PK), <code>name</code> (VARCHAR 100), <code>email</code> (VARCHAR 254), <code>phone</code> (VARCHAR 20)</td>
+            <td><code>email</code> is unique; <code>phone</code> is optional. Stores rider account profiles.</td>
+          </tr>
+          <tr>
+            <td><strong>Driver</strong></td>
+            <td><code>driver_id</code> (UUID PK), <code>name</code> (VARCHAR 100), <code>vehicle_plate</code> (VARCHAR 20), <code>availability</code> (BOOLEAN)</td>
+            <td>All fields required; tracks active driver status and vehicle plate.</td>
+          </tr>
+          <tr>
+            <td><strong>Ride</strong></td>
+            <td><code>ride_id</code> (UUID PK), <code>passenger_id</code> (FK), <code>driver_id</code> (FK nullable), <code>pickup_address</code>, <code>destination_address</code>, <code>status</code> (VARCHAR 30), <code>approved_fare_id</code> (FK nullable)</td>
+            <td>Status values: requested, accepted, in progress, completed, cancelled.</td>
+          </tr>
+          <tr>
+            <td><strong>FareQuote</strong></td>
+            <td><code>fare_id</code> (UUID PK), <code>ride_id</code> (FK), <code>quoted_total</code>, <code>base_amount</code>, <code>distance_amount</code>, <code>time_amount</code>, <code>fees_amount</code> (DECIMAL 10,2), <code>approval_status</code>, <code>approved_at</code>, <code>revision_number</code></td>
+            <td>Tracks itemized upfront pricing and revision history (starts at 1).</td>
+          </tr>
+          <tr>
+            <td><strong>RideStop</strong></td>
+            <td><code>stop_id</code> (UUID PK), <code>ride_id</code> (FK), <code>stop_order</code> (INTEGER), <code>address</code> (VARCHAR 255)</td>
+            <td>Stores ordered intermediate stops added to a trip.</td>
+          </tr>
+          <tr>
+            <td><strong>Payment</strong></td>
+            <td><code>payment_id</code> (UUID PK), <code>ride_id</code> (FK), <code>fare_id</code> (FK), <code>amount</code> (DECIMAL 10,2), <code>status</code> (VARCHAR 20), <code>processor_reference</code> (VARCHAR 100)</td>
+            <td>Status: pending, success, failed. Stores gateway reference without raw card data.</td>
+          </tr>
+          <tr>
+            <td><strong>Rating</strong></td>
+            <td><code>rating_id</code> (UUID PK), <code>ride_id</code> (FK), <code>passenger_id</code> (FK), <code>driver_id</code> (FK), <code>score</code> (INTEGER), <code>comments</code> (TEXT)</td>
+            <td><code>score</code> constrained to 1–5; <code>comments</code> optional.</td>
+          </tr>
+          <tr>
+            <td><strong>SupportTicket</strong></td>
+            <td><code>ticket_id</code> (UUID PK), <code>ride_id</code> (FK nullable), <code>passenger_id</code> (FK nullable), <code>category</code> (VARCHAR 40), <code>status</code> (VARCHAR 20), <code>details</code> (TEXT)</td>
+            <td>Categories: payment, trip, account, other. Status: open, in progress, resolved.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- WEEK 5 -->
+    <section id="week5" class="week-section">
+      <div class="week-header">
+        <h2>Week 5: Implementation Planning Artifacts</h2>
+        <span class="week-tag tag-w5">Week 5 Artifacts</span>
+      </div>
+
+      <h3>1. Phased Implementation Plan</h3>
+      <div class="phase-box">
+        <h4>Phase 1 — System Development &amp; Setup</h4>
+        <p>Build core passenger/driver registration, ride request matching, GPS trip tracking, payment integration, and the 8-entity database including locked <code>FareQuote</code> records and separate <code>Payment</code> retry rows.</p>
+      </div>
+      <div class="phase-box">
+        <h4>Phase 2 — Initial Testing &amp; Evaluation</h4>
+        <p>Verify account flows, driver assignment, GPS accuracy, fare lock rules during traffic delays, revised quote prompts for added stops, and duplicate-free payment retries.</p>
+      </div>
+      <div class="phase-box">
+        <h4>Phase 3 — Pilot Implementation</h4>
+        <p>Run a controlled pilot with a small group of passengers and drivers under real-world conditions to gather usability feedback and fix workflow friction before full release.</p>
+      </div>
+      <div class="phase-box">
+        <h4>Phase 4 — Full Implementation &amp; Launch</h4>
+        <p>Complete a release-readiness audit covering functional requirements, security, payment integrity, and support operations, then launch across the target service area.</p>
+      </div>
+      <div class="phase-box">
+        <h4>Phase 5 — Ongoing Maintenance &amp; Improvements</h4>
+        <p>Monitor system uptime, recurring payment errors, GPS accuracy, and user support tickets to prioritize security patches and feature updates.</p>
+      </div>
+
+      <h3>2. Risk Management Plan</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Potential Risk</th>
+            <th>Possible Impact</th>
+            <th>Prevention &amp; Mitigation Strategy</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Data Security Breach</strong></td><td>Exposure of personal details or transaction records.</td><td>Enforce encryption, role-based access permissions, secure authentication, and zero raw card storage.</td></tr>
+          <tr><td><strong>GPS / Location Errors</strong></td><td>Drivers cannot locate accurate passenger pickup points.</td><td>Test GPS accuracy during pilot and allow passengers to adjust pickup pins manually.</td></tr>
+          <tr><td><strong>Payment Processing Failure</strong></td><td>Transactions fail, duplicate, or show wrong status.</td><td>Log each attempt in <code>Payment</code> table, display clear failure notices, and allow safe retries/support.</td></tr>
+          <tr><td><strong>System Downtime</strong></td><td>Riders and drivers temporarily lose access to trips.</td><td>Monitor server uptime, run automated database backups, and maintain recovery procedures.</td></tr>
+          <tr><td><strong>Incorrect Driver Matching</strong></td><td>Ride assigned to unavailable or unsuitable driver.</td><td>Validate real-time <code>availability</code> flag and re-route declined requests automatically.</td></tr>
+          <tr><td><strong>Low User Adoption</strong></td><td>Riders and drivers hesitate to use a new platform.</td><td>Provide clear onboarding guides, transparent upfront pricing, and responsive support.</td></tr>
+          <tr><td><strong>Unauthorized Fare Changes</strong></td><td>Passenger charged more than the approved upfront fare.</td><td>Lock <code>approved_fare_id</code>; require explicit approval for route/stop changes; delays never raise price.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>3. Testing Strategy &amp; Requirement-Based Test Cases</h3>
+      <p>Our testing framework covers <strong>Unit Testing</strong> (individual modules like fare calculation), <strong>Integration Testing</strong> (end-to-end ride matching and API calls), <strong>System Testing</strong> (performance, GPS, and authentication), <strong>Security Testing</strong> (access control and payment tokenization), and <strong>User Acceptance Testing (UAT)</strong>.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Test Scenario</th>
+            <th>Expected System Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Approve an upfront quote</td><td>Approved fare and itemized breakdown are locked in <code>FareQuote</code> before booking.</td></tr>
+          <tr><td>Traffic delay after booking</td><td>Previously approved fare remains unchanged at trip completion.</td></tr>
+          <tr><td>Change destination or add stop</td><td>System generates a new <code>FareQuote</code> revision requiring explicit passenger approval.</td></tr>
+          <tr><td>Driver declines a request</td><td>Ride returns to matching queue and contacts the next eligible driver.</td></tr>
+          <tr><td>Payment attempt fails</td><td>Passenger receives failure alert and can retry payment or open a support ticket.</td></tr>
+          <tr><td>Retry a failed payment</td><td>New <code>Payment</code> row is logged; completed payment is never duplicated.</td></tr>
+          <tr><td>Submit a support issue</td><td><code>SupportTicket</code> record is saved and queued for administrator review.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>4. User Training Plan</h3>
+      <ul>
+        <li><strong>Passenger Training:</strong> Step-by-step walkthroughs on account setup, entering locations, reviewing itemized upfront fares, tracking driver arrival, completing payments, and submitting ratings or support requests.</li>
+        <li><strong>Driver Training:</strong> Guides on toggling availability, reviewing trip details and upfront fares, accepting/declining requests, using GPS navigation, and updating trip statuses.</li>
+        <li><strong>Administrator Training:</strong> Procedures for managing user accounts, investigating ride or payment support tickets, and following data privacy rules.</li>
+        <li><strong>Training Materials:</strong> Quick-start user manual, searchable FAQs, annotated UI screenshots, and short video tutorials written in plain, accessible language.</li>
+      </ul>
+    </section>
+
+    <!-- WEEK 6 FINAL REPORT -->
+    <section id="week6" class="week-section" style="border: 2px solid var(--navy);">
+      <div class="week-header">
+        <h2>Week 6: Comprehensive Final Report</h2>
+        <span class="week-tag tag-w6">Final Deliverable</span>
+      </div>
+
+      <h3>1. Team Vision Statement</h3>
+      <p>Our goal for the <strong>Ride.</strong> ride-sharing application is to build a straightforward, dependable platform that connects passengers and drivers without the usual confusion around pricing and trip updates. From the beginning, our team agreed that the app should do more than just match a rider with a car. We wanted to design a system where passengers see a clear, itemized upfront fare before they book, and where that price stays locked unless they actually change their route or add a stop. At the same time, drivers need clear trip details, simple options to accept or decline rides, and an easy way to track their completed trips and earnings. By keeping the interface clean and making sure user data and payments are handled safely, our vision is to create a service that both riders and drivers can trust.</p>
+
+      <h3>2. Reflection on Team Collaboration Methods</h3>
+      <ul>
+        <li><strong>Encouraging Diverse Ideas:</strong> Because we each brought different strengths to the project, we treated our early drafts as open working documents rather than rigid rules. During the first two weeks, we brainstormed features together—such as debating whether to include AI-assisted fare predictions or keep the scope focused on core booking and payment flows—before deciding what was realistic for our timeline. Everyone was encouraged to suggest improvements to each other’s sections, whether that meant refining a database field or rethinking how a passenger approves a revised fare.</li>
+        <li><strong>Creating a Shared Sense of Purpose:</strong> Having a central theme—transparent upfront pricing—gave our group a clear anchor from Week 1 through Week 6. Whenever we built a new diagram, database table, or mockup screen, we checked it against that same goal to make sure our work stayed connected. Using short, Agile-style check-ins also helped us stay on the same page and catch small mismatches between our written requirements and our diagrams early on.</li>
+        <li><strong>Sharing the Workload:</strong> We divided primary ownership across three roles while overlapping on reviews: Darius Sprye led project coordination, deadlines, and technical/UI design support; Norma Long led stakeholder analysis, requirements gathering, initial architecture/DFD drafts, and quality assurance; and Yusuke Hirata led use case and activity modeling. Before every weekly submission, all three members reviewed the combined document so our terminology, process names, and field definitions stayed aligned.</li>
+      </ul>
+
+      <h3>3. Summary of Project Diagrams &amp; Requirements Alignment</h3>
+      <p>Across Weeks 2 through 4, our team produced a complete, traceable set of system models—including our <strong>System Context Diagram</strong>, <strong>Use Case Diagram</strong>, three <strong>Activity Diagrams</strong>, <strong>High-Level Architecture Diagram</strong>, <strong>Level 0 and Level 1 Data Flow Diagrams</strong>, an <strong>Eight-Entity ERD</strong>, a full <strong>Data Dictionary</strong>, and <strong>Passenger/Driver UI Mockups</strong>. Every model traces directly back to our <strong>11 Functional Requirements (FR-01–FR-11)</strong> and <strong>6 Non-Functional Requirements (NFR-01–NFR-06)</strong>. For example, our upfront fare rule (FR-03) is reflected in the passenger approval screen, the Level 1 DFD fare-locking step, and the <code>approved_fare_id</code> foreign key linking <code>Ride</code> to <code>FareQuote</code>.</p>
+
+      <h3>4. System Architecture &amp; Design Synthesis</h3>
+      <p>Our layered client-server architecture separates the Passenger, Driver, and Administrator user interfaces from core business logic on the Application Server/API. By isolating authentication, ride matching, fare quoting, trip tracking, payment handling, and support into modular services, the system remains easy to maintain and scale. External Mapping/GPS and Payment Processor APIs handle specialized routing and card authorization tasks, while our eight-table relational database preserves an accurate audit trail of trips, fare revisions, payment attempts, ratings, and support cases.</p>
+
+      <h3>5. Implementation, Testing, and Risk Mitigation Summary</h3>
+      <p>To minimize launch issues, our five-phase rollout moves gradually from internal development and unit/integration testing into a live pilot program before full regional release and ongoing maintenance. Our testing strategy pairs requirement-based test cases with security and user acceptance testing to confirm that traffic delays never alter locked fares, declined ride requests automatically re-match, and retried payments never create duplicate charges. Combined with encrypted data handling, zero raw card storage, manual pickup pin adjustments, and accessible onboarding guides, these safeguards directly address our highest-priority technical and user-adoption risks[cite: 1, 2, 3, 7].</p>
+    </section>
+
+    <footer class="footer">
+      System Analysts Consulting Corp. (SACC) · Group 3 (Darius Sprye, Norma Long, Yusuke Hirata) · CSC400 Final Report
+    </footer>
+  </div>
+</body>
+</html>
